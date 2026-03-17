@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA | Our Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <section class="sticky-info-bar">
+        <div class="info-container">
+            <h2 class="page-title">ALL PRODUCTS</h2>
+            <div class="cart-wrapper">
+                <!-- <span class="cart-label">MY CART</span> -->
+                <div class="cart-icon-container">
+                    🛒
+                    <span id="cartCountSticky">0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="products-section">
+        <div id="dynamicProductsGrid" class="products-grid">
+        </div>
+        <div id="checkoutContainer" style="text-align: center; padding: 40px; display: none;">
+            <button id="whatsappBtn" class="detail-add-btn" style="background-color: #25D366; max-width: 300px;">
+                CONTAINUE WITH WHATSAPP
+            </button>
+        </div>
+
+        </section>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const grid = document.getElementById('dynamicProductsGrid');
+
+                // 1. جلب المنتجات المخزنة من localStorage
+                let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+                if (cartItems.length === 0) {
+                    grid.innerHTML = "<p style='grid-column: 1/-1; text-align:center;'>لا توجد منتجات مضافة بعد.</p>";
+                } else {
+                    // 2. عرض كل منتج تم تخزينه ككارت احترافي
+                    cartItems.forEach((item) => {
+                        grid.innerHTML += `
+                    <div class="product-card active">
+                        <div class="product-img">
+                            <img src="${item.img}" alt="${item.name}">
+                        </div>
+                        <div class="product-info">
+                            <p>${item.name}</p>
+                            <div style="border: 1px solid #000; padding: 5px; margin-bottom: 10px;">
+                                ${item.price}
+                            </div>
+                            <button class="add-btn" style="background: #800000;">In Cart</button>
+                        </div>
+                    </div>
+                `;
+                    });
+                }
+            });
+        </script>
+
+        <footer class="main-footer footer-active">
+            <div class="footer-bottom">
+                <p>2026 © ULTRA Brand - All Rights Reserved</p>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+        <script>
+            // كود بسيط لزيادة العداد داخل هذه الصفحة أيضاً
+            function addToCartUI() {
+                let count = parseInt(localStorage.getItem('cartCount')) || 0;
+                count++;
+                localStorage.setItem('cartCount', count);
+                document.getElementById('cartCountSticky').innerText = count;
+                alert("تمت الإضافة للسلة!");
+            }
+        </script>
+</body>
+
+</html>
